@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planet Wealth | Wealth Advisory Built on Precedent</title>
+<meta name="description" content="Planet Wealth provides wealth advisory services built on decades of legal, regulatory, and financial expertise. Founded by George Dickson, who litigated the landmark Grunbeck v. Dime Savings Bank case.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #1B2D45;
+  --navy-light: #243B53;
+  --slate: #334E68;
+  --steel: #627D98;
+  --silver: #9FB3C8;
+  --ice: #D9E2EC;
+  --snow: #F0F4F8;
+  --white: #FFFFFF;
+  --gold: #C9A84C;
+  --gold-light: #E8D48B;
+  --gold-dark: #A68A3E;
+  --crimson: #9B2C2C;
+  --crimson-light: #C53030;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,27,42,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  transition: all 0.3s ease;
+}
+
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--white); text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.nav-brand span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 32px; list-style: none; }
+
+.nav-links a {
+  color: var(--silver); text-decoration: none;
+  font-size: 0.9rem; font-weight: 500;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold); color: var(--navy) !important;
+  padding: 10px 24px; border-radius: 4px;
+  font-weight: 600 !important; text-transform: uppercase !important;
+  letter-spacing: 0.5px;
+  transition: background 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; transition: 0.3s; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(165deg, var(--navy) 0%, var(--navy-mid) 40%, var(--navy-light) 100%);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 32px 80px;
+}
+
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%);
+}
+
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--gold); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 24px;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 900; line-height: 1.1;
+  color: var(--white); margin-bottom: 8px;
+  opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+  display: block; font-size: 0.65em;
+  margin-top: 8px;
+}
+
+.hero-sub {
+  font-size: 1.2rem; color: var(--silver);
+  max-width: 640px; margin: 24px 0 40px;
+  line-height: 1.7; font-weight: 300;
+  opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-buttons {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--gold); color: var(--navy);
+  padding: 16px 36px; border: none; border-radius: 4px;
+  font-family: var(--font-body); font-size: 0.95rem;
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 16px 36px; border: 1px solid var(--steel); border-radius: 4px;
+  font-family: var(--font-body); font-size: 0.95rem;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  background: var(--navy);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 48px 32px;
+}
+
+.stats-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 32px; text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem; font-weight: 900;
+  color: var(--crimson-light);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.9rem; color: var(--steel);
+  font-weight: 400; letter-spacing: 0.5px;
+}
+
+/* ===== SECTIONS GENERAL ===== */
+section { padding: 100px 32px; }
+
+.section-inner { max-width: 1000px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--gold-dark); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700; color: var(--navy);
+  margin-bottom: 24px; line-height: 1.2;
+}
+
+/* ===== THE CASE ===== */
+.case-section { background: var(--snow); }
+
+.case-block {
+  background: var(--white);
+  border-left: 4px solid var(--navy-mid);
+  padding: 40px 48px;
+  margin: 32px 0;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 2px 20px rgba(13,27,42,0.06);
+}
+
+.case-block p {
+  font-size: 1.1rem; line-height: 1.8;
+  color: var(--slate); margin-bottom: 16px;
+}
+
+.case-block p:last-child { margin-bottom: 0; }
+
+.case-block strong { color: var(--navy); }
+
+.case-highlight {
+  border-left-color: var(--crimson);
+  background: #FFF5F5;
+}
+
+.case-highlight p { color: var(--crimson); font-weight: 600; }
+
+.case-timeline {
+  display: flex; gap: 0; margin: 48px 0 0;
+  overflow-x: auto;
+}
+
+.timeline-item {
+  flex: 1; min-width: 180px;
+  padding: 24px 20px;
+  border-top: 3px solid var(--ice);
+  position: relative;
+  transition: border-color 0.3s;
+}
+
+.timeline-item:hover { border-top-color: var(--gold); }
+
+.timeline-year {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 8px;
+}
+
+.timeline-text {
+  font-size: 0.85rem; color: var(--steel);
+  line-height: 1.5;
+}
+
+/* ===== SERVICES ===== */
+.services-section { background: var(--white); }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px; margin-top: 48px;
+}
+
+.service-card {
+  padding: 40px 32px;
+  border: 1px solid var(--ice);
+  border-radius: 8px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold); transform: scaleX(0);
+  transition: transform 0.3s; transform-origin: left;
+}
+
+.service-card:hover { border-color: var(--gold); box-shadow: 0 8px 32px rgba(13,27,42,0.08); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  font-size: 2rem; margin-bottom: 16px;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 0.95rem; color: var(--steel);
+  line-height: 1.7;
+}
+
+/* ===== ABOUT ===== */
+.about-section {
+  background: linear-gradient(165deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: var(--white);
+}
+
+.about-section .section-eyebrow { color: var(--gold); }
+.about-section .section-title { color: var(--white); }
+
+.about-content {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; margin-top: 40px; align-items: start;
+}
+
+.about-text p {
+  font-size: 1.05rem; color: var(--silver);
+  line-height: 1.8; margin-bottom: 20px;
+}
+
+.about-text strong { color: var(--white); }
+
+.about-credentials { padding-top: 16px; }
+
+.credential {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.credential:first-child { border-top: 1px solid rgba(201,168,76,0.15); }
+
+.credential-label {
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+
+.credential-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem; color: var(--white);
+  font-weight: 400;
+}
+
+/* ===== WHO WE SERVE ===== */
+.serve-section { background: var(--snow); }
+
+.serve-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px; margin-top: 40px;
+}
+
+.serve-item {
+  background: var(--white);
+  padding: 28px 24px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--ice);
+  transition: all 0.3s;
+}
+
+.serve-item:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(13,27,42,0.06); }
+
+.serve-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 8px;
+}
+
+.serve-item p {
+  font-size: 0.85rem; color: var(--steel);
+  line-height: 1.5;
+}
+
+/* ===== CONTACT ===== */
+.contact-section { background: var(--white); }
+
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; margin-top: 48px;
+}
+
+.contact-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem; color: var(--navy);
+  margin-bottom: 24px;
+}
+
+.contact-detail {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.contact-detail-icon {
+  width: 40px; height: 40px;
+  background: var(--snow); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+
+.contact-detail-text { }
+
+.contact-detail-label {
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--gold-dark); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 2px;
+}
+
+.contact-detail-value {
+  font-size: 1rem; color: var(--navy);
+}
+
+.contact-detail-value a {
+  color: var(--navy); text-decoration: none;
+  border-bottom: 1px solid var(--ice);
+  transition: border-color 0.3s;
+}
+
+.contact-detail-value a:hover { border-color: var(--gold); }
+
+.contact-form { }
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--slate); letter-spacing: 0.5px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: 14px 16px;
+  border: 1px solid var(--ice); border-radius: 4px;
+  font-family: var(--font-body); font-size: 1rem;
+  color: var(--navy); background: var(--snow);
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none; border-color: var(--gold);
+  background: var(--white);
+}
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-submit {
+  width: 100%; padding: 16px;
+  background: var(--navy); color: var(--white);
+  border: none; border-radius: 4px;
+  font-family: var(--font-body); font-size: 1rem;
+  font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer;
+  transition: all 0.3s;
+}
+
+.form-submit:hover { background: var(--gold); color: var(--navy); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--navy);
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--white); margin-bottom: 12px;
+}
+
+.footer-brand span { color: var(--gold); }
+
+.footer-tagline {
+  font-size: 0.9rem; color: var(--steel);
+  font-style: italic; margin-bottom: 24px;
+}
+
+.footer-links {
+  display: flex; gap: 32px; justify-content: center;
+  list-style: none; margin-bottom: 24px;
+}
+
+.footer-links a {
+  color: var(--silver); text-decoration: none;
+  font-size: 0.85rem; letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-copy {
+  font-size: 0.8rem; color: var(--slate);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--navy);
+    padding: 24px 32px; gap: 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  
+  .stats-inner { grid-template-columns: 1fr; gap: 24px; }
+  .about-content { grid-template-columns: 1fr; gap: 40px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+  
+  .hero { padding: 100px 24px 60px; }
+  section { padding: 64px 24px; }
+  
+  .case-block { padding: 28px 24px; }
+  .case-timeline { flex-direction: column; }
+  .timeline-item { border-top: none; border-left: 3px solid var(--ice); }
+  .timeline-item:hover { border-left-color: var(--gold); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Planet <span>Wealth</span></a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#case">The Case</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#clients">Who We Serve</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Wealth Advisory &bull; Legal Expertise &bull; Proven Foresight</div>
+    <h1>George Saw It Coming.<em>A Decade Before Everyone Else.</em></h1>
+    <p class="hero-sub">Planet Wealth is built on something most advisory firms can't offer: the legal expertise and regulatory foresight to identify financial threats before they become crises. We proved it in federal court. In 1996.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Schedule a Conversation</a>
+      <a href="#case" class="btn-outline">Read the Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">$307B</div>
+      <div class="stat-label">in assets collapsed when WaMu failed</div>
+    </div>
+    <div>
+      <div class="stat-num">Millions</div>
+      <div class="stat-label">of families lost their homes</div>
+    </div>
+    <div>
+      <div class="stat-num">Trillions</div>
+      <div class="stat-label">in American wealth destroyed</div>
+    </div>
+  </div>
+</div>
+
+<!-- THE CASE -->
+<section class="case-section" id="case">
+  <div class="section-inner">
+    <div class="section-eyebrow">The Precedent</div>
+    <h2 class="section-title">A Federal Case That Predicted<br>the 2008 Financial Crisis</h2>
+    
+    <div class="case-block fade-in">
+      <p>In 1996, <strong>George Dickson</strong> litigated <strong><em>Grunbeck v. Dime Savings Bank of New York, FSB</em></strong> before the U.S. Court of Appeals for the First Circuit &mdash; and won. The case proved that negative amortization lending &mdash; charging interest on interest &mdash; was predatory, that it violated state consumer protections, and that federal preemption arguments were legally insufficient to shield lenders from accountability.</p>
+      <p>Dime had originated approximately 1,500 "Impact Loans" with teaser rates, adjustable interest, and built-in negative amortization that caused borrowers to owe more over time despite making every payment. The First Circuit held that New Hampshire's consumer protection statute could not be preempted by federal banking law to enable these instruments.</p>
+    </div>
+
+    <div class="case-block case-highlight fade-in">
+      <p>The industry and regulators ignored that precedent. The result was the worst financial crisis since the Great Depression.</p>
+    </div>
+
+    <div class="case-block fade-in">
+      <p>Dime Savings Bank, weakened by the litigation exposure, was acquired by Washington Mutual in January 2002. WaMu then doubled down on the very same negative amortization products the Grunbeck case had identified as predatory. On <strong>September 25, 2008</strong>, WaMu collapsed &mdash; the <strong>largest bank failure in American history</strong>.</p>
+      <p>The Dodd-Frank Wall Street Reform Act of 2010 ultimately codified what George Dickson argued in 1993: it banned most negative amortization features in residential mortgages and created the Consumer Financial Protection Bureau.</p>
+    </div>
+
+    <div class="case-timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-year">1993</div>
+        <div class="timeline-text">George Dickson files Grunbeck v. Dime Savings Bank challenging predatory lending</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1996</div>
+        <div class="timeline-text">First Circuit rules in favor &mdash; federal preemption cannot shield predatory practices</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2002</div>
+        <div class="timeline-text">Weakened Dime acquired by Washington Mutual for $5.2 billion</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2008</div>
+        <div class="timeline-text">WaMu collapses &mdash; $307B, largest bank failure in U.S. history</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2010</div>
+        <div class="timeline-text">Dodd-Frank codifies the arguments made in Grunbeck</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">Advisory Services Built on Precedent</h2>
+    
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">⚖️</div>
+        <h3>Regulatory Risk Assessment</h3>
+        <p>We identify the structural, legal, and regulatory risks embedded in financial products and investment strategies before they become liabilities.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🛡️</div>
+        <h3>Wealth Preservation Strategy</h3>
+        <p>Comprehensive wealth protection that accounts for the intersection of law, regulatory policy, lending practices, and market dynamics.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">📊</div>
+        <h3>Portfolio Risk Analysis</h3>
+        <p>Deep analysis of portfolio exposure to exotic instruments, predatory structures, and systemic vulnerabilities that conventional advisors miss.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🏛️</div>
+        <h3>Estate & Generational Planning</h3>
+        <p>Strategic planning for wealth transfer that protects family assets from the regulatory and market failures that destroyed trillions in 2008.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🌾</div>
+        <h3>Agricultural Asset Advisory</h3>
+        <p>Specialized guidance for agricultural property owners navigating lending law, generational wealth preservation, and Mississippi's $7.4 billion ag economy.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🤝</div>
+        <h3>Professional Partnerships</h3>
+        <p>We collaborate with CPAs, estate attorneys, business brokers, and relationship managers to provide comprehensive advisory for their clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">About</div>
+    <h2 class="section-title">The Advisor Who Saw<br>What Others Missed</h2>
+    
+    <div class="about-content">
+      <div class="about-text">
+        <p><strong>George Dickson</strong> brings decades of legal, business, and regulatory expertise to wealth advisory. As the attorney who litigated the landmark <em>Grunbeck v. Dime Savings Bank</em> case, he demonstrated the ability to identify predatory financial practices a full decade before they triggered the worst financial crisis in modern history.</p>
+        <p>His background spans law firm leadership, federal appellate litigation, and deep understanding of the regulatory frameworks that govern financial products and lending practices. That experience provides Planet Wealth clients with something most advisory firms simply cannot offer: <strong>proven foresight</strong>.</p>
+        <p>Planet Wealth was founded on a simple principle &mdash; that understanding the intersection of law, regulatory policy, and financial markets isn't just academic. It's the difference between preserving wealth and watching it disappear.</p>
+      </div>
+      <div class="about-credentials">
+        <div class="credential">
+          <div class="credential-label">Background</div>
+          <div class="credential-value">Attorney &amp; Former Law Firm CEO</div>
+        </div>
+        <div class="credential">
+          <div class="credential-label">Landmark Case</div>
+          <div class="credential-value">Grunbeck v. Dime Savings Bank, 74 F.3d 331 (1st Cir. 1996)</div>
+        </div>
+        <div class="credential">
+          <div class="credential-label">Service</div>
+          <div class="credential-value">United States Army Veteran</div>
+        </div>
+        <div class="credential">
+          <div class="credential-label">Location</div>
+          <div class="credential-value">Bay St. Louis, Mississippi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="serve-section" id="clients">
+  <div class="section-inner">
+    <div class="section-eyebrow">Who We Serve</div>
+    <h2 class="section-title">Strategic Partners &amp; Clients</h2>
+    
+    <div class="serve-grid">
+      <div class="serve-item fade-in">
+        <h4>CPAs &amp; Tax Advisors</h4>
+        <p>Your clients need wealth protection built on regulatory understanding, not just tax code</p>
+      </div>
+      <div class="serve-item fade-in">
+        <h4>Estate Attorneys</h4>
+        <p>Preserve generational wealth with advisors who understand legal and structural risk</p>
+      </div>
+      <div class="serve-item fade-in">
+        <h4>Business Brokers</h4>
+        <p>Complex transactions demand expertise in financial instruments and valuation risk</p>
+      </div>
+      <div class="serve-item fade-in">
+        <h4>Bank Relationship Managers</h4>
+        <p>Fiduciary commitment anchored in deep regulatory landscape understanding</p>
+      </div>
+      <div class="serve-item fade-in">
+        <h4>Farm &amp; Land Attorneys</h4>
+        <p>Agricultural assets deserve protection from the lending practices that strip rural equity</p>
+      </div>
+      <div class="serve-item fade-in">
+        <h4>High-Net-Worth Individuals</h4>
+        <p>Your wealth deserves an advisor who sees what's coming — and has the track record to prove it</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h2 class="section-title">Your Clients Deserve an Advisor<br>Who Sees What's Coming</h2>
+    
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h3>Let's start a conversation.</h3>
+        
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value"><a href="tel:6039222004">603-922-2004</a></div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value"><a href="mailto:gdickson1045@gmail.com">gdickson1045@gmail.com</a></div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Bay St. Louis, Mississippi</div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="contact-detail-icon">👤</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Founder</div>
+            <div class="contact-detail-value">George Dickson</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form">
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p style="display:none"><input name="bot-field"></p>
+          
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <div class="form-group">
+            <label for="type">I am a...</label>
+            <select id="type" name="type">
+              <option value="">Select one</option>
+              <option value="CPA / Tax Advisor">CPA / Tax Advisor</option>
+              <option value="Estate Attorney">Estate Attorney</option>
+              <option value="Business Broker">Business Broker</option>
+              <option value="Bank Relationship Manager">Bank Relationship Manager</option>
+              <option value="Farm & Land Attorney">Farm & Land Attorney</option>
+              <option value="Individual Investor">Individual Investor</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your clients' needs or how we can help..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Planet <span>Wealth</span></div>
+  <div class="footer-tagline">"Advisors who recognized the warning signs a decade before the rest of the world caught up."</div>
+  <ul class="footer-links">
+    <li><a href="#case">The Case</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">&copy; 2026 Planet Wealth. All rights reserved.</div>
+</footer>
+
+<script>
+// Scroll-triggered fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('.nav-links').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
